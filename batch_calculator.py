@@ -19,11 +19,25 @@ def process_calculation(operation, a_text, b_text):
     See the brief for the full contract. You may add small helper functions.
     """
 
-    if not a_text.isdecimal() or not b_text.isdecimal():
-        return ("ERROR", "", "INVALID_NUMBER")
+    a_text = a_text.strip()
+    b_text = b_text.strip()
 
-    a = int(a_text.strip())
-    b = int(b_text.strip())
+    if "-" in a_text:
+        if a_text[0] != "-" or not a_text[1:].isdecimal():
+            return ("ERROR", "", "INVALID_NUMBER")
+    elif not a_text.isdecimal():
+        if not "." in a_text and len(a_text.split(".")) <= 2:
+            return ("ERROR", "", "INVALID_NUMBER")
+
+    if "-" in b_text:
+        if b_text[0] != "-" or not b_text[1:].isdecimal():
+            return ("ERROR", "", "INVALID_NUMBER")
+    elif not b_text.isdecimal():
+        if not "." in b_text and len(b_text.split(".")) <= 2:
+            return ("ERROR", "", "INVALID_NUMBER")
+
+    a = float(a_text.strip())
+    b = float(b_text.strip())
 
     result = None
 
@@ -32,7 +46,7 @@ def process_calculation(operation, a_text, b_text):
             result = add(a, b)
 
         case "subtract":
-            result =subtract(a, b)
+            result = subtract(a, b)
 
         case "divide":
             if b == 0:
