@@ -46,7 +46,7 @@ jobs:
           --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
           --label "org.opencontainers.image.version=$VERSION" \
           --label "org.opencontainers.image.revision=$RELEASE_COMMIT" \
-          --tag " $IMAGE" .
+          --tag "$IMAGE" .
 
     - name: Save image and checksums
       run: |
